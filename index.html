@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%233a2548' d='M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0z'/%3E%3Cpath fill='%23ffc45a' d='M32 8a8.4 8.4 0 1 1 0 16.8A8.4 8.4 0 0 1 32 8z'/%3E%3Cpath fill='%23f6efe6' d='M13.5 56V46.3a18.5 18.5 0 0 1 37 0V56z'/%3E%3Cpath fill='%23ef9a2e' d='M25.6 56V45.6a6.4 6.4 0 0 1 12.8 0V56z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22t0%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%234b3161%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a1836%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22b0%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffaf2%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e6d3c0%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22h0%22 cx=%2232%22 cy=%2222%22 r=%2238%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe2a0%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f09a30%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22k0%22 cx=%2232%22 cy=%2234%22 r=%2225%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop offset=%220%22 stop-color=%22%238a4f4a%22/%3E%3Cstop offset=%221%22 stop-color=%22%233a2145%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill=%22url(%23t0)%22 d=%22M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0z%22/%3E%3Cpath fill=%22url(%23k0)%22 d=%22M16 56V32a16 16 0 0 1 32 0v24z%22/%3E%3Cpath fill=%22url(%23b0)%22 d=%22M8 56V32a24 24 0 0 1 48 0v24h-8V32a16 16 0 0 0-32 0v24z%22/%3E%3Cpath fill=%22url(%23h0)%22 d=%22M32 20a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM20 56v-4a12 12 0 0 1 24 0v4z%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1c1a20" media="(prefers-color-scheme: dark)">
 <style>
@@ -232,14 +232,19 @@ const ic = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" 
 // People are shown by their initials, in one of six quiet tints.
 const av = (id, sz = 40) => { let n = 3; for (const c of id) n = (n * 31 + c.charCodeAt(0)) >>> 0; const w = who(id).split(' '); return `<span class="av t${n % 6}" style="--s:${sz}px" aria-hidden="true">${w[0][0]}${w.length > 1 ? w[w.length - 1][0] : ''}</span>`; };
 
-// The mark: a person, and a lamp over a lit doorway. One set of shapes for the page, the window and the desktop icon.
-const MARK = [
-  ['#3a2548', 'M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0z'],
-  ['#ffc45a', 'M32 8a8.4 8.4 0 1 1 0 16.8A8.4 8.4 0 0 1 32 8z'],
-  ['#f6efe6', 'M13.5 56V46.3a18.5 18.5 0 0 1 37 0V56z'],
-  ['#ef9a2e', 'M25.6 56V45.6a6.4 6.4 0 0 1 12.8 0V56z']
-];
-const mark = sz => `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${MARK.map(m => `<path fill="${m[0]}" d="${m[1]}"/>`).join('')}</svg>`;
+// The mark: a person inside a lit home, drawn on a grid of four so it stays sharp at 16 pixels. One drawing for the page, the window and the desktop icon.
+// Each § becomes a number, so two marks on one page never share a color ramp.
+const MARK = `<defs>\
+<linearGradient id="t§" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3161"/><stop offset="1" stop-color="#2a1836"/></linearGradient>\
+<linearGradient id="b§" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#e6d3c0"/></linearGradient>\
+<radialGradient id="h§" cx="32" cy="22" r="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#f09a30"/></radialGradient>\
+<radialGradient id="k§" cx="32" cy="34" r="25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8a4f4a"/><stop offset="1" stop-color="#3a2145"/></radialGradient></defs>\
+<path fill="url(#t§)" d="M15 0h34a15 15 0 0 1 15 15v34a15 15 0 0 1-15 15H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0z"/>\
+<path fill="url(#k§)" d="M16 56V32a16 16 0 0 1 32 0v24z"/>\
+<path fill="url(#b§)" d="M8 56V32a24 24 0 0 1 48 0v24h-8V32a16 16 0 0 0-32 0v24z"/>\
+<path fill="url(#h§)" d="M32 20a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM20 56v-4a12 12 0 0 1 24 0v4z"/>`;
+let markN = 0;
+const mark = sz => `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${MARK.replaceAll('§', ++markN)}</svg>`;
 
 // The made-up program: every person, unit and event below is invented.
 const T0 = 14 * 60 + 40, DAY = 1440;   // the demo day is this week's Tuesday, and it starts at 2:40 PM
